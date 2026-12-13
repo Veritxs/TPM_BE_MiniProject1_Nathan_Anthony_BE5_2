@@ -1,0 +1,25 @@
+{
+  "name": "tpm-be-miniproject2-kopiku-tcg-recap",
+  "version": "1.0.0",
+  "description": "KopiKu Weekly TCG Tournament Recap REST API (Express.js, MySQL, Prisma ORM) + Frontend Integration",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node prisma/seed.js",
+    "frontend": "npx serve frontend -l 5500"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "prisma": "^6.19.0"
+  }
+}

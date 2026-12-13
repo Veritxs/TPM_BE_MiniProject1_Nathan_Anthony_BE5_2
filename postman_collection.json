@@ -1,0 +1,516 @@
+{
+  "info": {
+    "name": "KopiKu Weekly TCG Tournament Recap API",
+    "description": "API Testing Collection untuk Mini Project 2 Back End (Tournaments & Standings CRUD + Negative Cases). Jalankan berurutan lewat Collection Runner setelah seed.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api"
+    },
+    {
+      "key": "tournamentId",
+      "value": ""
+    },
+    {
+      "key": "standingId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Tournaments",
+      "item": [
+        {
+          "name": "GET All Tournaments (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Data berupa array', () => pm.expect(pm.response.json().data).to.be.an('array'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/tournaments"
+          }
+        },
+        {
+          "name": "POST Create Tournament (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('tournamentId', pm.response.json().data.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"KopiKu Weekly #19\",\n  \"eventDate\": \"2026-12-13\",\n  \"format\": \"Standard\"\n}"
+            },
+            "url": "{{baseUrl}}/tournaments"
+          }
+        },
+        {
+          "name": "GET Tournament By ID with Standings (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Memiliki relasi standings', () => pm.expect(pm.response.json().data).to.have.property('standings'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/tournaments/{{tournamentId}}"
+          }
+        },
+        {
+          "name": "PUT Update Tournament (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"KopiKu Weekly #19 Special\",\n  \"eventDate\": \"2026-12-13\",\n  \"format\": \"Expanded\"\n}"
+            },
+            "url": "{{baseUrl}}/tournaments/{{tournamentId}}"
+          }
+        },
+        {
+          "name": "PATCH Partial Update Tournament (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"format\": \"GLC\"\n}"
+            },
+            "url": "{{baseUrl}}/tournaments/{{tournamentId}}"
+          }
+        },
+        {
+          "name": "[NEGATIF] GET Tournament Invalid ID (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/tournaments/abc"
+          }
+        },
+        {
+          "name": "[NEGATIF] GET Tournament Not Found (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/tournaments/99999"
+          }
+        },
+        {
+          "name": "[NEGATIF] POST Tournament Invalid Body (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"A\",\n  \"eventDate\": \"13-12-2026\",\n  \"format\": \"Unknown\"\n}"
+            },
+            "url": "{{baseUrl}}/tournaments"
+          }
+        },
+        {
+          "name": "[NEGATIF] POST Tournament Duplicate Name (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"KopiKu Weekly #18\",\n  \"eventDate\": \"2026-12-06\",\n  \"format\": \"Standard\"\n}"
+            },
+            "url": "{{baseUrl}}/tournaments"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Standings",
+      "item": [
+        {
+          "name": "GET All Standings with Tournament Relation (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Minimal 20 data seed', () => pm.expect(pm.response.json().data.length).to.be.at.least(20));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/standings"
+          }
+        },
+        {
+          "name": "GET Standings Filtered by Tournament & Search (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/standings?tournamentId=1&search=Zoroark"
+          }
+        },
+        {
+          "name": "POST Create Standing (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('standingId', pm.response.json().data.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tournamentId\": \"{{tournamentId}}\",\n  \"playerName\": \"nuttynut\",\n  \"deckName\": \"Festival Lead\",\n  \"playerAccount\": \"nuttynut@example.com\",\n  \"wins\": 4,\n  \"losses\": 2,\n  \"rank\": \"Top 8\"\n}"
+            },
+            "url": "{{baseUrl}}/standings"
+          }
+        },
+        {
+          "name": "GET Standing By ID (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/standings/{{standingId}}"
+          }
+        },
+        {
+          "name": "PUT Update Standing (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tournamentId\": \"{{tournamentId}}\",\n  \"playerName\": \"nuttynut\",\n  \"deckName\": \"Dragapult ex\",\n  \"playerAccount\": \"nuttynut@example.com\",\n  \"wins\": 5,\n  \"losses\": 1,\n  \"rank\": \"Top 4\"\n}"
+            },
+            "url": "{{baseUrl}}/standings/{{standingId}}"
+          }
+        },
+        {
+          "name": "PATCH Partial Update Standing (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"wins\": 6,\n  \"rank\": \"Winner\"\n}"
+            },
+            "url": "{{baseUrl}}/standings/{{standingId}}"
+          }
+        },
+        {
+          "name": "[NEGATIF] POST Standing Invalid Input (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tournamentId\": 1,\n  \"playerName\": \"\",\n  \"deckName\": \"A\",\n  \"playerAccount\": \"bukan-email\",\n  \"wins\": -1,\n  \"losses\": 99,\n  \"rank\": \"Invalid\"\n}"
+            },
+            "url": "{{baseUrl}}/standings"
+          }
+        },
+        {
+          "name": "[NEGATIF] POST Standing Non-Existent Tournament (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tournamentId\": 99999,\n  \"playerName\": \"nuttynut\",\n  \"deckName\": \"Festival Lead\",\n  \"playerAccount\": \"nuttynut@example.com\",\n  \"wins\": 3,\n  \"losses\": 2,\n  \"rank\": \"Peserta\"\n}"
+            },
+            "url": "{{baseUrl}}/standings"
+          }
+        },
+        {
+          "name": "[NEGATIF] GET Standing Not Found (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/standings/99999"
+          }
+        },
+        {
+          "name": "DELETE Standing (204)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/standings/{{standingId}}"
+          }
+        },
+        {
+          "name": "[NEGATIF] DELETE Standing Not Found (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/standings/99999"
+          }
+        },
+        {
+          "name": "DELETE Tournament Cleanup (204)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/tournaments/{{tournamentId}}"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Tournament {
+  id        Int        @id @default(autoincrement())
+  name      String     @unique
+  eventDate String
+  format    String     @default("Standard")
+  createdAt DateTime   @default(now())
+  standings Standing[]
+}
+
+model Standing {
+  id            Int        @id @default(autoincrement())
+  playerName    String
+  deckName      String
+  playerAccount String
+  wins          Int
+  losses        Int
+  rank          String
+  tournamentId  Int
+  tournament    Tournament @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  createdAt     DateTime   @default(now())
+}
